@@ -1,0 +1,53 @@
+# 根據設定模式取得編輯器自動補全功能
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# 在 shell 提示符之間插入一個空行
+add_newline = true
+format = '''
+[._.](bold green) $directory$rust$golang$package$git_branch$git_commit$git_status$nodejs$time
+[ ](bold green)$character'''
+scan_timeout = 10
+continuation_prompt = "[ ❯❯](bold green)"
+
+# 將提示符中的 '❯' 符號替換為 '➜'
+[character] # 設定名稱為 'character' 的模組
+success_symbol = '[❯ ](bold green)' # 將 'success_symbol' 段落設置為 '➜'，並使用 'bold green' 顏色
+error_symbol = '[❯ ](bold red)'
+
+[shell]
+powershell_indicator = '_'
+disabled = false
+
+# 禁用 package 模組，完全隱藏它在提示符中的顯示
+[package]
+disabled = true
+
+[fill]
+symbol = ' '
+style = 'dimmed'
+
+[nodejs]
+symbol = " "
+
+
+[golang]
+format = 'via [Go $version](bold cyan) '
+
+[pijul_channel]
+symbol = " "
+
+[directory]
+format = "[󰝰 $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[time]
+disabled = false
+format = "[ $time]($style)"
+time_format = "%T"
+utc_time_offset = "local"
+style = "bold white"
+
+[custom.hello]
+command = 'echo hello'
+shell = ['pwsh.exe', '-NoProfile', '-Command']
